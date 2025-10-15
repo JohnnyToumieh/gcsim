@@ -36,6 +36,13 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		Mult:       guobaTick[c.TalentLvlSkill()],
 	}
 
+	// Percent odds of Guoba missing enemies
+	m, ok := p["miss"]
+	if !ok || m < 0 {
+		m = 0
+	}
+	m = min(m, 100)
+
 	// delay in frames from guoba expiry until the a4 chili pepper is picked up
 	a4Delay, ok := p["a4_delay"]
 	if !ok {
@@ -48,7 +55,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	// guoba spawns at cd frame
 	// lasts 7.3 seconds, shoots every 100 frames
 	c.Core.Tasks.Add(func() {
-		guoba := c.newGuoba(ai)
+		guoba := c.newGuoba(ai, m)
 		c.AddStatus("xianglingguoba", guoba.Duration, false)
 		c.Core.Combat.AddGadget(guoba)
 		// queue up a4 relative to guoba expiry

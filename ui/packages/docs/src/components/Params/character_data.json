@@ -1430,6 +1430,11 @@
       "desc": "Number of frames until the active character picks up the Chili Pepper (A4) relative to Guoba Expiry. A negative value indicates that it is not picked up. Default -1, maximum 600."
     },
     {
+      "ability": "skill",
+      "param": "miss",
+      "desc": "Value between 0 and 100. Default 0. Percent odds of Guoba missing on each tick."
+    },
+    {
       "ability": "low_plunge",
       "param": "collision",
       "desc": "0 for no collision dmg (default), 1 for collision dmg."

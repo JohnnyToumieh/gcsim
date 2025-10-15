@@ -15,13 +15,14 @@ import (
 type panda struct {
 	*gadget.Gadget
 	info.Reactable
-	c     *char
-	ai    info.AttackInfo
-	snap  info.Snapshot
-	timer int
+	c        *char
+	ai       info.AttackInfo
+	snap     info.Snapshot
+	timer    int
+	missRate int
 }
 
-func (c *char) newGuoba(ai info.AttackInfo) *panda {
+func (c *char) newGuoba(ai info.AttackInfo, missRate int) *panda {
 	p := &panda{
 		ai:   ai,
 		snap: c.Snapshot(&ai),
@@ -36,6 +37,7 @@ func (c *char) newGuoba(ai info.AttackInfo) *panda {
 	p.Gadget = gadget.New(c.Core, pos, 0.2, info.GadgetTypGuoba)
 	p.Duration = 438
 	p.Reactable = hacks.NewReactable(p, c.Core)
+	p.missRate = missRate
 
 	return p
 }
@@ -64,6 +66,14 @@ func (p *panda) Tick() {
 }
 
 func (p *panda) breath() {
+	// guoba missed
+	if p.c.Core.Rand.Intn(100) < p.missRate {
+		p.c.Core.Log.NewEvent("Guoba missed", glog.LogCharacterEvent, p.c.Index()).
+			Write("next expected", p.c.Core.F+110).
+			Write("char", p.c.Index())
+		return
+	}
+
 	// assume A1
 	p.Core.QueueAttackWithSnap(
 		p.ai,
