@@ -35,6 +35,7 @@ func init() {
 }
 
 func (c *char) Skill(p map[string]int) (action.Info, error) {
+	// Percent odds of Zhongli's stele missing enemies
 	m, ok := p["miss"]
 	if !ok || m < 0 {
 		m = 0
