@@ -89,6 +89,10 @@ func (c *char) resonance(src int, missRate int) func() {
 		}
 		// stele missed
 		if c.Core.Rand.Intn(100) < missRate {
+			c.Core.Log.NewEvent("Stele missed", glog.LogCharacterEvent, c.Index()).
+				Write("next expected", c.Core.F+120).
+				Write("src", src).
+				Write("char", c.Index())
 			c.Core.Tasks.Add(c.resonance(src, missRate), 120)
 			return
 		}
