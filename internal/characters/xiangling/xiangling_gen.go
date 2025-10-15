@@ -18,7 +18,7 @@ import (
 var pbData []byte
 var base *model.AvatarData
 var paramKeysValidation = map[action.Action][]string{
-	1: {"a4_delay", "miss"},
+	1: {"a4_delay", "miss", "miss_last"},
 	5: {"collision"},
 	6: {"collision"},
 }

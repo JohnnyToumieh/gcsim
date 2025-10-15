@@ -43,6 +43,13 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	}
 	m = min(m, 100)
 
+	// Whether Guoba misses his last hit or not
+	mLast, ok := p["miss_last"]
+	if !ok || mLast < 0 {
+		mLast = 0
+	}
+	mLast = min(mLast, 100)
+
 	// delay in frames from guoba expiry until the a4 chili pepper is picked up
 	a4Delay, ok := p["a4_delay"]
 	if !ok {
@@ -55,7 +62,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	// guoba spawns at cd frame
 	// lasts 7.3 seconds, shoots every 100 frames
 	c.Core.Tasks.Add(func() {
-		guoba := c.newGuoba(ai, m)
+		guoba := c.newGuoba(ai, m, mLast)
 		c.AddStatus("xianglingguoba", guoba.Duration, false)
 		c.Core.Combat.AddGadget(guoba)
 		// queue up a4 relative to guoba expiry

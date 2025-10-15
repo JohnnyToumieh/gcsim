@@ -1435,6 +1435,11 @@
       "desc": "Value between 0 and 100. Default 0. Percent odds of Guoba missing on each tick."
     },
     {
+      "ability": "skill",
+      "param": "miss_last",
+      "desc": "Value between 0 and 100. Default 0. Percent odds of Guoba missing his last tick."
+    },
+    {
       "ability": "low_plunge",
       "param": "collision",
       "desc": "0 for no collision dmg (default), 1 for collision dmg."
